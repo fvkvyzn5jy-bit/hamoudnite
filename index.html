@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>حمودنايت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;touch-action:none;user-select:none;-webkit-user-select:none}
+body{background:#080b18;color:#fff;font-family:Cairo,sans-serif;overflow:hidden;height:100dvh}
+video,canvas#c{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#menu{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:radial-gradient(#17264d,#080b18);z-index:5}
+h1{font-size:3rem;color:#ffc83d;text-shadow:0 0 24px #ffc83d}
+input,button{font:600 1rem Cairo,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid #37b6ff;background:#0d1530cc;color:#fff}
+input{user-select:text;-webkit-user-select:text;text-align:center}
+#top,#feed,#msg{position:fixed;pointer-events:none;text-shadow:0 2px 3px #000}
+#top{top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;font-weight:900}
+#feed{top:calc(env(safe-area-inset-top,0px) + 40px);right:10px;color:#ffc83d}
+#msg{top:58%;left:0;right:0;text-align:center;font-size:1.2rem;font-weight:900}
+#hud{direction:ltr}
+#hud button{position:fixed;width:56px;height:56px;padding:0;border-radius:50%;border:2px solid #fff8;background:#0b122899;font-size:.75rem;line-height:1.2}
+#hud button:active{transform:scale(.9);background:#37b6ff99}
+#hud #fire{right:16px;bottom:130px;width:92px;height:92px;font-size:2rem;background:#d9364acc;border:3px solid #fff}
+#reload{right:120px;bottom:120px}#open{right:30px;bottom:236px}#mode{right:112px;bottom:192px}
+#piece{right:100px;bottom:260px}#mat{right:166px;bottom:230px}
+#mic{right:10px;top:30%}#scan{right:10px;top:calc(30% + 64px)}#qr{left:10px;top:30%}#revive{left:10px;top:calc(30% + 64px)}
+#stick{position:fixed;left:20px;bottom:130px;width:120px;height:120px;border-radius:50%;border:2px solid #fff6;background:#0004}
+#knob{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#fffb;pointer-events:none}
+#slots{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);left:0;right:0;display:flex;justify-content:center;gap:6px}
+#hud #slots button{position:static;width:88px;height:46px;border-radius:8px}
+#hud #slots .on{border-color:#ffc83d;background:#ffc83d55}
+#bars{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 62px);left:50%;translate:-50% 0;width:min(300px,80vw);font-weight:900;font-size:.75rem}
+.b{height:18px;background:#0008;margin-top:3px;position:relative;transform:skewX(-12deg)}
+.b i{position:absolute;inset:0 auto 0 0;transition:width .2s}.b span{position:relative;padding:0 8px;display:block;line-height:18px}
+#hurt{position:fixed;inset:0;box-shadow:inset 0 0 90px 30px #f00;opacity:0;pointer-events:none;transition:opacity .25s}
+#x{position:fixed;top:50%;left:50%;translate:-50% -50%;font-size:34px;color:#fff;pointer-events:none;text-shadow:0 0 4px #000}
+[hidden]{display:none!important}
+</style></head><body>
+<video id="v" playsinline muted autoplay></video><canvas id="c"></canvas>
+<div id="hud" hidden><div id="hurt"></div><div id="x">+</div><div id="top"></div><div id="feed"></div><div id="msg"></div>
+<button id="fire">🔫</button><button id="reload">🔄</button><button id="open">📦<br>مطولاً</button><button id="mode">🔨<br>بناء</button>
+<button id="piece">جدار</button><button id="mat">خشب</button><button id="mic">🎙️✖</button><button id="scan">QR<br>مسح</button>
+<button id="revive" hidden>إحياء</button><button id="qr" hidden>رمز<br>الرسبون</button>
+<div id="stick"><div id="knob"></div></div>
+<div id="bars"><div class="b"><i id="shb" style="background:#2f9bff"></i><span id="sht"></span></div><div class="b"><i id="hpb" style="background:#3ecf5a"></i><span id="hpt"></span></div></div>
+<div id="slots"><button data-w="scar"></button><button data-w="shotgun"></button><button data-w="smg"></button></div></div>
+<div id="menu"><h1>حمودنايت</h1><input id="name" placeholder="اسمك" maxlength="14">
+<button id="create">إنشاء غرفة</button><input id="code" placeholder="كود الغرفة" maxlength="6"><button id="join">انضمام</button><p id="err"></p></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script type="module" src="game.js"></script></body></html>
